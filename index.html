@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 视觉风格档案 · 原创画册长卡工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-brand">
+      <div class="studio-brand-mark">A10</div>
+      <div>
+        <div class="studio-title">AI 视觉风格档案 · 原创 2:5 展签长卡</div>
+        <div class="studio-sub">450×1125 独立展签画册排版（导出 1350×3375 高清图）· 点击或拖入图片即可替换主图与补齐空位</div>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="seg-group" id="viewSwitch">
+        <button class="seg-btn active" data-view="carousel">一排轮播 (2px)</button>
+        <button class="seg-btn" data-view="grid">全览 10 张</button>
+        <button class="seg-btn" data-view="focus">聚焦编辑</button>
+      </div>
+
+      <div class="seg-group" id="themeFilter">
+        <button class="seg-btn active" data-filter="all">全部 (10)</button>
+        <button class="seg-btn" data-filter="dark">暗色系 (6)</button>
+        <button class="seg-btn" data-filter="light">亮色系 (4)</button>
+      </div>
+
+      <button class="btn" id="pureToggleBtn" title="隐藏上传悬浮提示，纯净预览卡片">纯净预览</button>
+      <button class="btn btn-accent" id="exportConfigBtn" title="导出当前文案与配置JSON">导出配置</button>
+      <button class="btn btn-primary" id="exportAllBtn" title="将全部10张卡片导出为 1350×3375 高清PNG">导出全部 10 张 PNG</button>
+    </div>
+  </header>
+
+  <section class="studio-notice-bar" id="noticeBar">
+    <div class="notice-pill">
+      <div>
+        <strong>已按最新顺序排好 10 套风格卡（04 搪胶已按 APE 新主图重做，07 蜡笔已前移）：</strong>仅剩 <strong>03 皮克斯电影风</strong> 待补 2 张，随时一键导出 <strong>1350×3375</strong> 高清 PNG。
+      </div>
+      <div class="notice-actions">
+        <span class="progress-chip" id="progressChip">跨角色补图进度 0 / 30</span>
+        <button class="mini-btn" id="dismissNoticeBtn">收起</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="stage-carousel" id="carouselStage"></section>
+    <section class="stage-grid hidden" id="gridStage"></section>
+    <section class="stage-focus hidden" id="focusStage"></section>
+  </main>
+
+  <input type="file" id="hiddenFileInput" accept="image/*" class="hidden" />
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
